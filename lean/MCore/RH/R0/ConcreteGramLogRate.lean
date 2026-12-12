@@ -28,7 +28,7 @@ structure ConcreteGramLogRate where
       1 - (∑ i : Fin N,
         coeff N i *
           concreteNBData.targetEntry concreteGeneratorFamily i) ≤
-        logMajorant K N
+        Final.logMajorant K N
 
 /-- A quantitative Gram certificate yields the canonical DN logarithmic bound. -/
 theorem ConcreteGramLogRate.toUniformLogDNBound
@@ -76,7 +76,7 @@ theorem ConcreteGramLogRate.toUniformLogDNBound
               concreteNBData.targetEntry concreteGeneratorFamily i := by
           rw [concreteNBData_chi_norm]
           norm_num
-    _ ≤ logMajorant h.K N := h.reduced_energy_le N
+    _ ≤ Final.logMajorant h.K N := h.reduced_energy_le N
 
 /-- Canonical optimal coefficient vector chosen from the certified projection theorem. -/
 noncomputable def optimalGramCoeff (N : ℕ) : Fin N → ℝ :=
@@ -109,10 +109,15 @@ Conversely, every canonical DN logarithmic bound has an optimal coefficient
 vector satisfying the Gram normal equations at each stage, so this Gram
 formulation loses no information.
 -/
-noncomputable theorem uniformLogDNBound_to_ConcreteGramLogRate
+noncomputable def uniformLogDNBound_to_ConcreteGramLogRate
     (h : ConcreteUniformLogDNBound) :
     ConcreteGramLogRate := by
-  rcases h with ⟨K, hK, hDN⟩
+  let K := Classical.choose h
+  have hspec : 0 ≤ K ∧ ∀ N : ℕ,
+      concreteNBData.DN concreteGeneratorFamily N ≤ Final.logMajorant K N :=
+    Classical.choose_spec h
+  have hK := hspec.1
+  have hDN := hspec.2
   refine {
     K := K
     hK := hK

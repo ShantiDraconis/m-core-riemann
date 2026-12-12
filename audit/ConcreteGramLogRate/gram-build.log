@@ -1,0 +1,106 @@
+ℹ [2008/2306] Replayed MCore.RH.NB.QuantitativeUpperBound
+info: ./././lean/MCore/RH/NB/QuantitativeUpperBound.lean:47:0: 'MCore.RH.NB.NBHilbertData.DNToZero_of_vanishingUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/NB/QuantitativeUpperBound.lean:48:0: 'MCore.RH.NB.NBHilbertData.DNLimit_eq_zero_of_vanishingUpperBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2009/2306] Replayed MCore.RH.NB.CoefficientRealization
+warning: ./././lean/MCore/RH/NB/CoefficientRealization.lean:34:4: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: ./././lean/MCore/RH/NB/CoefficientRealization.lean:87:0: 'MCore.RH.NB.NBHilbertData.coefficientApproximantAt_mem_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/NB/CoefficientRealization.lean:88:0: 'MCore.RH.NB.NBHilbertData.exists_coefficients_of_mem_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/NB/CoefficientRealization.lean:89:0: 'MCore.RH.NB.NBHilbertData.dN_le_coefficient_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/NB/CoefficientRealization.lean:90:0: 'MCore.RH.NB.NBHilbertData.exists_optimal_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/NB/CoefficientRealization.lean:91:0: 'MCore.RH.NB.NBHilbertData.exists_optimal_coefficients_DN' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/NB/CoefficientRealization.lean:92:0: 'MCore.RH.NB.NBHilbertData.DN_le_coefficient_error_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2010/2306] Replayed MCore.RH.NB.CoefficientEndpoint
+info: ./././lean/MCore/RH/NB/CoefficientEndpoint.lean:65:0: 'MCore.RH.NB.NBHilbertData.finiteSpanApproximatesChi_iff_exists_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ./././lean/MCore/RH/NB/CoefficientEndpoint.lean:66:0: 'MCore.RH.NB.NBHilbertData.DNLimit_eq_zero_iff_exists_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ./././lean/MCore/RH/NB/CoefficientEndpoint.lean:67:0: 'MCore.RH.NB.NBHilbertData.DNToZero_iff_exists_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2011/2306] Replayed MCore.RH.NB.GramNormalEquations
+info: ./././lean/MCore/RH/NB/GramNormalEquations.lean:62:0: 'MCore.RH.NB.NBHilbertData.exists_optimal_coefficients_normal_equations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ./././lean/MCore/RH/NB/GramNormalEquations.lean:63:0: 'MCore.RH.NB.NBHilbertData.exists_optimal_coefficients_DN_normal_equations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2012/2306] Replayed MCore.RH.NB.GramEnergy
+info: ./././lean/MCore/RH/NB/GramEnergy.lean:110:0: 'MCore.RH.NB.NBHilbertData.coefficient_error_sq_eq_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/NB/GramEnergy.lean:111:0: 'MCore.RH.NB.NBHilbertData.coefficientEnergy_of_normal_equations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ./././lean/MCore/RH/NB/GramEnergy.lean:112:0: 'MCore.RH.NB.NBHilbertData.exists_optimal_coefficients_reduced_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2013/2306] Replayed MCore.RH.NB.GramEndpoint
+info: ./././lean/MCore/RH/NB/GramEndpoint.lean:68:0: 'MCore.RH.NB.NBHilbertData.DNLimit_eq_zero_iff_normal_equation_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2014/2306] Replayed MCore.RH.NB.ExactFinalProducer
+info: ./././lean/MCore/RH/NB/ExactFinalProducer.lean:44:0: 'MCore.RH.NB.Final.finalExternal_of_normal_equation_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/NB/ExactFinalProducer.lean:46:0: 'MCore.RH.NB.Final.finalExternal_of_vanishingUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/NB/ExactFinalProducer.lean:47:0: 'MCore.RH.NB.Final.finalRoot_of_vanishingUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6669/6686] Replayed MCore.RH.NB.LogMajorantFinalProducer
+info: ./././lean/MCore/RH/NB/LogMajorantFinalProducer.lean:62:0: 'MCore.RH.NB.Final.logMajorant_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/NB/LogMajorantFinalProducer.lean:63:0: 'MCore.RH.NB.Final.vanishingUpperBound_of_logMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/NB/LogMajorantFinalProducer.lean:64:0: 'MCore.RH.NB.Final.FINAL_ROOT_of_logMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6677/6686] Replayed MCore.RH.R0.ChiNorm
+info: ./././lean/MCore/RH/R0/ChiNorm.lean:59:0: 'MCore.RH.R0.zeroInfinityMeasure_chiSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/R0/ChiNorm.lean:60:0: 'MCore.RH.R0.chiLpConcrete_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/R0/ChiNorm.lean:61:0: 'MCore.RH.R0.concreteNBData_chi_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/R0/ChiNorm.lean:62:0: 'MCore.RH.R0.concreteNBData_chi_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6678/6686] Replayed MCore.RH.R0.ConcreteGramEndpoint
+info: ./././lean/MCore/RH/R0/ConcreteGramEndpoint.lean:36:0: 'MCore.RH.R0.concrete_DNLimit_eq_zero_iff_gram_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6679/6686] Replayed MCore.RH.R0.ConcreteFinalProducer
+info: ./././lean/MCore/RH/R0/ConcreteFinalProducer.lean:51:0: 'MCore.RH.R0.concreteCoefficientResidual_to_FinalExternal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteFinalProducer.lean:52:0: 'MCore.RH.R0.concreteCoefficientResidual_to_FINAL_ROOT' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteFinalProducer.lean:53:0: 'MCore.RH.R0.concreteGramResidual_to_FINAL_ROOT' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6680/6686] Replayed MCore.RH.R0.GramTerminalLink
+info: ./././lean/MCore/RH/R0/GramTerminalLink.lean:33:0: 'MCore.RH.R0.concrete_finiteSpanApproximatesChi_iff_gram_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6681/6686] Replayed MCore.RH.R0.ConcreteGramClosure
+info: ./././lean/MCore/RH/R0/ConcreteGramClosure.lean:59:0: 'MCore.RH.R0.concreteGramResidual_iff_DNLimit_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteGramClosure.lean:60:0: 'MCore.RH.R0.concreteGramResidual_iff_FINAL_ROOT' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteGramClosure.lean:61:0: 'MCore.RH.R0.concreteGramResidual_iff_finiteSpanApproximatesChi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteGramClosure.lean:62:0: 'MCore.RH.R0.FINAL_ROOT_to_concreteGramResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteGramClosure.lean:63:0: 'MCore.RH.R0.finiteSpanApproximatesChi_to_concreteGramResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteGramClosure.lean:64:0: 'MCore.RH.R0.concreteGramResidual_closes_FINAL_ROOT' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6683/6686] Replayed MCore.RH.R0.ConcreteVanishingProducer
+info: ./././lean/MCore/RH/R0/ConcreteVanishingProducer.lean:72:0: 'MCore.RH.R0.concreteVanishingUpperBound_to_FINAL_ROOT' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteVanishingProducer.lean:73:0: 'MCore.RH.R0.concreteVanishingUpperBound_to_ConcreteGramResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteVanishingProducer.lean:74:0: 'MCore.RH.R0.concreteVanishingUpperBound_to_FiniteSpanApproximatesChi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteVanishingProducer.lean:75:0: 'MCore.RH.R0.concreteVanishingUpperBound_to_RiemannTerminalCertifies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteVanishingProducer.lean:76:0: 'MCore.RH.R0.concreteVanishingUpperBound_iff_exists_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6684/6686] Replayed MCore.RH.R0.ConcreteLogMajorantProducer
+info: ./././lean/MCore/RH/R0/ConcreteLogMajorantProducer.lean:83:0: 'MCore.RH.R0.ConcreteLogDNBound.toConcreteVanishingUpperBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteLogMajorantProducer.lean:84:0: 'MCore.RH.R0.concreteLogDNBound_to_FINAL_ROOT' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteLogMajorantProducer.lean:85:0: 'MCore.RH.R0.concreteLogDNBound_to_ConcreteGramResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteLogMajorantProducer.lean:86:0: 'MCore.RH.R0.concreteLogDNBound_to_FiniteSpanApproximatesChi' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteLogMajorantProducer.lean:87:0: 'MCore.RH.R0.concreteLogDNBound_to_RiemannTerminalCertifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteLogMajorantProducer.lean:88:0: 'MCore.RH.R0.nonempty_concreteLogDNBound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6685/6686] Replayed MCore.RH.R0.HardFrontier
+info: ./././lean/MCore/RH/R0/HardFrontier.lean:37:0: 'MCore.RH.R0.concreteUniformLogDNBound_iff_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/R0/HardFrontier.lean:38:0: 'MCore.RH.R0.terminal_of_concreteUniformLogDNBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6686/6686] Built MCore.RH.R0.ConcreteGramLogRate
+info: ./././lean/MCore/RH/R0/ConcreteGramLogRate.lean:160:0: 'MCore.RH.R0.optimalGramCoeff_reduced_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteGramLogRate.lean:161:0: 'MCore.RH.R0.optimalGramCoeff_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteGramLogRate.lean:162:0: 'MCore.RH.R0.ConcreteGramLogRate.toUniformLogDNBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteGramLogRate.lean:163:0: 'MCore.RH.R0.uniformLogDNBound_to_ConcreteGramLogRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././lean/MCore/RH/R0/ConcreteGramLogRate.lean:164:0: 'MCore.RH.R0.concreteGramLogRate_iff_uniformLogDNBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
