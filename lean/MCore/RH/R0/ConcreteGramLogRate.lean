@@ -158,4 +158,37 @@ theorem concreteGramLogRate_iff_uniformLogDNBound :
 #print axioms MCore.RH.R0.uniformLogDNBound_to_ConcreteGramLogRate
 #print axioms MCore.RH.R0.concreteGramLogRate_iff_uniformLogDNBound
 
+
+/-- The sole quantitative residual, expressed using the internally constructed
+optimal Gram coefficients. No normal-equation witness is required externally. -/
+def OptimalGramResidual : Prop :=
+  ∃ K : ℝ, 0 ≤ K ∧ ∀ N : ℕ,
+    1 - (∑ i : Fin N, optimalGramCoeff N i *
+      concreteNBData.targetEntry concreteGeneratorFamily i) ≤ logMajorant K N
+
+noncomputable def gramRateOfResidual (h : OptimalGramResidual) :
+    ConcreteGramLogRate :=
+  { K := Classical.choose h
+    hK := (Classical.choose_spec h).1
+    coeff := optimalGramCoeff
+    normal := optimalGramCoeff_normal
+    reduced_energy_le := (Classical.choose_spec h).2 }
+
+theorem optimalGramResidual_iff_uniformLogDNBound :
+    OptimalGramResidual ↔ ConcreteUniformLogDNBound := by
+  constructor
+  · intro h
+    exact (gramRateOfResidual h).toUniformLogDNBound
+  · rintro ⟨K, hK, hDN⟩
+    refine ⟨K, hK, ?_⟩
+    intro N
+    have he := optimalGramCoeff_reduced_energy N
+    rw [concreteNBData_chi_norm] at he
+    norm_num at he
+    rw [← he]
+    exact hDN N
+
+#print axioms MCore.RH.R0.gramRateOfResidual
+#print axioms MCore.RH.R0.optimalGramResidual_iff_uniformLogDNBound
+
 end MCore.RH.R0
