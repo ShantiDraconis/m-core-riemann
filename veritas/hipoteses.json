@@ -1,0 +1,88 @@
+{
+ "repositorio": "ShantiDraconis/m-core-riemann",
+ "nota": "Sem axioma nem sorry nos arquivos .lean (varredura). Os itens vêm de GATE_LEDGER.json e FRONTIER.yaml.",
+ "itens": [
+  {
+   "id": "R01_VanishingUpperBound",
+   "tipo": "teorema no kernel (congelado)",
+   "locais": [],
+   "enunciado": "VanishingUpperBound → DNToZero ∧ DNLimit = 0",
+   "evidencias": [
+    {
+     "tipo": "prova_kernel_ci",
+     "lado": "pro",
+     "nota": "GATE_LEDGER.json: GREEN_FROZEN_REUSED, frozen/vanishing-upper-bound-green-5c66f8dc"
+    }
+   ],
+   "cota": "",
+   "remocao": ""
+  },
+  {
+   "id": "equivalencia_FiniteSpan",
+   "tipo": "teorema no kernel (congelado)",
+   "locais": [],
+   "enunciado": "FiniteSpanApproximatesChi ⟺ DNLimit = 0",
+   "evidencias": [
+    {
+     "tipo": "prova_kernel_ci",
+     "lado": "pro",
+     "nota": "finiteSpanApproximatesChi_iff_DNLimit_eq_zero, frozen/nb-zero-limit-density-equivalence-green-d6a291b4"
+    }
+   ],
+   "cota": "",
+   "remocao": ""
+  },
+  {
+   "id": "FiniteSpanApproximatesChi_concreto",
+   "tipo": "habitante aberto",
+   "locais": [],
+   "enunciado": "FiniteSpanApproximatesChi concreteGeneratorFamily",
+   "evidencias": [
+    {
+     "tipo": "prova_kernel_local",
+     "lado": "pro",
+     "nota": "via RH externa: M-Core atk-kernel/audits/rh_portao_certificado.json (lsernau/grh-lean@72fead1, Lean 4.35.0, 9898 jobs, 0 erros, build local de 2 CPUs, não reproduzido em CI) e rh_iff_DN"
+    }
+   ],
+   "cota": "",
+   "remocao": "reproduzir o build do portão RH em CI (sobe para 100); rota independente: OPEN_MATH"
+  },
+  {
+   "id": "DNToZero",
+   "tipo": "produtor (O1m)",
+   "locais": [],
+   "enunciado": "Tendsto DN atTop (nhds 0)",
+   "evidencias": [
+    {
+     "tipo": "prova_kernel_ci",
+     "lado": "pro",
+     "nota": "equivalência congelada"
+    }
+   ],
+   "depende_de": [
+    "equivalencia_FiniteSpan",
+    "FiniteSpanApproximatesChi_concreto"
+   ],
+   "cota": "",
+   "remocao": ""
+  },
+  {
+   "id": "RH-SIGNATURE-ADAPTER",
+   "tipo": "ponte (FRONTIER.yaml)",
+   "locais": [],
+   "enunciado": "OPEN_BRIDGE",
+   "evidencias": [],
+   "cota": "",
+   "remocao": "sem enunciado registrado além do nome; precisa de enunciado em Lean"
+  },
+  {
+   "id": "RH-BOUNDARY-SEMANTICS",
+   "tipo": "ponte (FRONTIER.yaml)",
+   "locais": [],
+   "enunciado": "OPEN_BRIDGE",
+   "evidencias": [],
+   "cota": "",
+   "remocao": "sem enunciado registrado além do nome; precisa de enunciado em Lean"
+  }
+ ]
+}
