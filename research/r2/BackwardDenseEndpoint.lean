@@ -2,6 +2,7 @@ import MCore.RH.R0.RhoConcrete
 import MCore.RH.NB.ZeroLimitFrontier
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
 
 namespace MCore.RH.R2
 
@@ -197,12 +198,19 @@ theorem C_div_log_nat_add_two_tendsto_zero (C : ℝ) :
       Filter.atTop
       (nhds 0) := by
   refine tendsto_const_nhds.div_atTop ?_
-  exact
-    Real.tendsto_log_atTop.comp
-      (tendsto_atTop_add_const_right
+  have hNatPlusTwo :
+      Filter.Tendsto
+        (fun N : ℕ => (N : ℝ) + 2)
         Filter.atTop
-        (2 : ℝ)
-        tendsto_natCast_atTop_atTop)
+        Filter.atTop := by
+    refine Filter.tendsto_atTop.2 ?_
+    intro b
+    obtain ⟨n : ℕ, hn⟩ := exists_nat_ge (b - 2)
+    filter_upwards [Filter.eventually_ge_atTop n] with m hm
+    have hcast : (n : ℝ) ≤ (m : ℝ) := by
+      exact_mod_cast hm
+    linarith
+  exact Real.tendsto_log_atTop.comp hNatPlusTwo
 
 /--
 The asymptotic C/log(N+2) certificate: the bound only needs to hold eventually.
