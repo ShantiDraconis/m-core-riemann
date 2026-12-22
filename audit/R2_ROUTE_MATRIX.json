@@ -1,0 +1,393 @@
+{
+  "stage": "R2_DNLIMIT_ZERO",
+  "status": "OPEN_BRIDGE",
+  "base_r1_commit": "53d97bc0a3e64de419f4214625ae75a9e1ecb178",
+  "target": "MCore.RH.R0.concreteNBData.DNLimit MCore.RH.R0.concreteGeneratorFamily = 0",
+  "equivalent_via_r1_to_rh": true,
+  "dnlimit_eq_zero_proved": false,
+  "rh_proved": false,
+  "new_lean_theorem": false,
+  "project_axiom_added": false,
+  "normalization": {
+    "ambient": "L2((0,infinity), dx)",
+    "chi": "indicator (0,1)",
+    "rho_a": "fract(1/(a*x))",
+    "internal_index": "a = n + 1",
+    "frozen_semantics": "dN = residual norm; DN = dN^2"
+  },
+  "analytic_inputs": {
+    "b_a": {
+      "status": "DERIVED_EXACTLY_IN_MODEL",
+      "formula": "(log(a)+1-gamma)/a"
+    },
+    "G_ab": {
+      "status": "EXTERNAL_FORMULA_WITH_EXPLICIT_NORMALIZATION_AND_INDEPENDENT_CHECK",
+      "integral": "integral_0^infinity fract(t/a)*fract(t/b) dt/t^2",
+      "gcd_reduction": "G(a,b)=G(a/d,b/d)/d where d=gcd(a,b)",
+      "provenance": [
+        "Baez-Duarte, Harmonic Series Summation Lemma and Vasyunin's Formulas, POMI 282 (2001)",
+        "Bettin-Conrey, Period functions and cotangent sums, ANT 7 (2013), formula (13)"
+      ]
+    },
+    "G_aa": {
+      "status": "DERIVED_EXACTLY_IN_MODEL",
+      "formula": "(log(2*pi)-gamma)/a",
+      "derivation": "interval decomposition of integral fract(t)^2/t^2 plus harmonic-number asymptotics and Stirling",
+      "external_formula_required": false,
+      "lean_theorem": false
+    },
+    "G_ab_plancherel": {
+      "status": "DERIVED_FROM_MELLIN_PLANCHEREL",
+      "full_line_formula": "(2*pi*sqrt(a*b))^-1 * integral_R (b/a)^(i*t) |zeta(1/2+i*t)|^2/(1/4+t^2) dt",
+      "cosine_formula": "(pi*sqrt(a*b))^-1 * integral_0^infinity cos(t*log(b/a)) |zeta(1/2+i*t)|^2/(1/4+t^2) dt",
+      "absolute_convergence_anchor": "G_11 = log(2*pi)-gamma < infinity",
+      "lean_theorem": false
+    },
+    "tail_exact": {
+      "status": "DERIVED_EXACTLY_IN_MODEL",
+      "formula": "integral_X^infinity rho_a(x)rho_b(x) dx = 1/(a*b*X), for X>=1"
+    }
+  },
+  "finite_interval_evidence": {
+    "certificate_path": "audit/R2_GRAM_FINITE_CERT.json",
+    "latest_source_sha": "a42cd2142b9d1875acebbfa759d16e4f41cf1b53",
+    "latest_N": 256,
+    "latest_DN": "0.0082337162772610214415980381026354345341046229830852",
+    "latest_DN_logN": "0.045657417784912047557502704311935014621523762773934",
+    "classification": "INTERVAL_CERTIFIED_FINITE_N_MODEL_EVIDENCE",
+    "latest_research_source_sha": "77be7ec1a7d4e8c834a1afc8dc30cbcf62d61ec1"
+  },
+  "routes": [
+    {
+      "id": "DIRECT_OPTIMAL_PROJECTION_UPPER_BOUND",
+      "state": "OPEN_CORE",
+      "goal": "DN_N <= epsilon_N with epsilon_N -> 0"
+    },
+    {
+      "id": "BAEZ_DUARTE_DAMPED_MOBIUS",
+      "state": "CIRCULAR_CONDITIONAL_ROUTE",
+      "reason": "published L2 convergence estimate assumes RH",
+      "source": "arXiv:math/0205003"
+    },
+    {
+      "id": "NATURAL_MOBIUS",
+      "state": "REFUTED_FULL_SEQUENCE_AT_CRITICAL_L2__SUBSEQUENCE_OPEN",
+      "reason": "The natural Möbius partial-sum approximation converges pointwise/L1 but diverges in the critical L2/Hilbert norm; only subsequence or regularized variants remain research candidates.",
+      "source": "arXiv:math/0011254",
+      "sources": [
+        "Baez-Duarte, New versions of the Nyman-Beurling criterion for the Riemann hypothesis, IJMMS 31 (2002), Proposition 4.9 / Section 4",
+        "Baez-Duarte, A strengthening of the Nyman-Beurling criterion for the Riemann hypothesis, 2003",
+        "Manzur-Noor-Quintero, arXiv:2606.16097 (2026), discussion of critical H2 divergence"
+      ],
+      "full_sequence_close_candidate": false,
+      "subsequence_status": "OPEN_RESEARCH_ONLY_NOT_A_GATE"
+    },
+    {
+      "id": "BURNOL_LOWER_BOUND",
+      "state": "ASYMPTOTIC_RATE_FLOOR_ONLY",
+      "statement": "liminf_N DN_N*log(N) >= sum_{Re rho=1/2} m(rho)^2/|rho|^2",
+      "pointwise": false,
+      "reason": "constrains asymptotic decay but does not provide DN_N -> 0",
+      "source": "arXiv:math/0103058"
+    },
+    {
+      "id": "FINITE_GRAM_ARB",
+      "state": "INTERVAL_CERTIFIED_FINITE_N_MODEL_EVIDENCE",
+      "through_N": 256,
+      "reason": "finite N data cannot certify the infinite limit"
+    },
+    {
+      "id": "FRACTIONAL_RIESZ_MOBIUS_SCAN",
+      "state": "PREASYMPTOTIC_FINITE_N_DIAGNOSTIC",
+      "family": "c_N,n=-mu(n)*(1-log(n)/log(N))^alpha",
+      "finite_candidate_alpha_band": "[3/16,1/4]",
+      "reason": "best tested finite-N band through N=256; no asymptotic theorem"
+    },
+    {
+      "id": "BCF_LINEAR_RIESZ_MOBIUS",
+      "state": "OPEN_AFTER_PROVED_EXTERNAL_UNCONDITIONAL_IDENTITY",
+      "family": "V_N(s)=sum_{n<=N}(1-log(n)/log(N))*mu(n)/n^s",
+      "unconditional_component": {
+        "classification": "PROVED_EXTERNAL_UNCONDITIONAL_IDENTITY",
+        "source": "Bettin-Conrey-Farmer, Lemma 2, arXiv:1211.5191 / Steklov 280 Suppl.2 (2013)",
+        "identity": "V_N = zeta^-1*(1-(zeta'/zeta)/logN) + (sum_rho R_N + F_s(1/N))/logN"
+      },
+      "conditional_component": {
+        "classification": "CIRCULAR_CONDITIONAL_ASYMPTOTIC",
+        "hypotheses": [
+          "RH",
+          "sum_{|Im rho|<=T} 1/|zeta'(rho)|^2 << T^(3/2-delta)"
+        ],
+        "conclusion": "Mellin/NB error ~ (2+gamma-log(4*pi))/log N"
+      },
+      "blocker": "ZERO_RESIDUE_SUM_UNCONDITIONAL_CONTROL"
+    }
+  ],
+  "rate_guardrail": {
+    "candidate_upper_bound_target": "C/log N or any rigorously proved epsilon_N -> 0",
+    "known_lower_bound_type": "asymptotic liminf, not pointwise",
+    "conjectural_simple_RH_constant": "2 + gamma - log(4*pi) ~= 0.0461914179322420",
+    "finite_data_do_not_establish_asymptotic": true
+  },
+  "next_mathematical_task": {
+    "id": "ZERO_RESIDUE_SUM_UNCONDITIONAL_CONTROL",
+    "status": "OPEN_MATH",
+    "objective": "Use the unconditional BCF Lemma 2 decomposition to obtain enough unconditional weighted L2 control of the zero-residue contribution (and companion terms) to force the linear Riesz-Mobius residual to vanish.",
+    "external_identity_available": true,
+    "forbidden_shortcut": "BCF Lemma 3 and Theorem 1 require RH plus a zeta-prime zero-moment hypothesis and cannot close R2.",
+    "note": "Mode B finite-N solver instability is now mechanically addressed through N=256; the remaining obstruction is mathematical, not numerical.",
+    "minimal_gate_count": 1,
+    "no_gate_splitting_without_new_unconditional_estimate": true
+  },
+  "finite_mobius_diagnostics": {
+    "source_sha": "77be7ec1a7d4e8c834a1afc8dc30cbcf62d61ec1",
+    "workflow_run_id": 35285121855,
+    "workflow_job_id": 105415631681,
+    "N": 256,
+    "classification": "INTERVAL_CERTIFIED_FINITE_N_MODEL_EVIDENCE",
+    "explicit_squared_errors": {
+      "raw_mobius": "0.041758169053726221499981876646527789613483986006628",
+      "sqrt_log_taper": "0.043608225771310468085388569299920798720899174871726",
+      "linear_log_taper": "0.12428770771638819184885871242023601518304220686818",
+      "optimal_DN": "0.0082337162772610214415980381026354345341046229830852"
+    },
+    "optimal_coefficient_pattern": {
+      "squarefree_count": 157,
+      "minus_mobius_sign_matches": 157,
+      "minus_mobius_sign_match_rate": 1,
+      "mean_abs_squarefree": 0.3630560816477301,
+      "mean_abs_nonsquarefree": 0.05580093176501322
+    },
+    "inference_limit": "finite N only; no all-N sign law or asymptotic coefficient formula proved"
+  },
+  "dyadic_mobius_probe": {
+    "classification": "INTERVAL_CERTIFIED_FINITE_N_MODEL_EVIDENCE",
+    "optimized_scale_run": {
+      "source_sha": "2b26cec7775e0a1550f6d294f67e68b01f052d99",
+      "workflow_run_id": 35285797407,
+      "workflow_job_id": 105417711482,
+      "artifact_id": 10524221363,
+      "artifact_sha256": "66ec4a56eb43db3f5ff2bca0d6058a417dcec3b8bbebfb00cc4029c94f024e41"
+    },
+    "fixed_scale_run": {
+      "source_sha": "8514832357cedace6bf78733c42e6c1d258c6176",
+      "workflow_run_id": 35285974111,
+      "workflow_job_id": 105418254059,
+      "artifact_id": 10523049716,
+      "artifact_sha256": "43711c300c363fdced9dd114c485606f8e5d55ee75f9cb1c469383ba2f6eb82d"
+    },
+    "best_fixed_alpha_grid": {
+      "N32": "4/16",
+      "N64": "3/16",
+      "N128": "3/16",
+      "N256": "3/16"
+    },
+    "candidate_band": "[3/16,1/4]",
+    "fixed_alpha_3_over_16_E2_logN": {
+      "N32": 0.11686934022511837,
+      "N64": 0.16211540106310582,
+      "N128": 0.1171499149802728,
+      "N256": 0.1370818210256597
+    },
+    "inference_limit": "finite interval data only; no uniform C/log N bound or limiting exponent theorem"
+  },
+  "mellin_band_probe": {
+    "classification": "MODEL_EVIDENCE_ONLY_NUMERICAL_MELLIN_BANDS",
+    "source_sha": "fa5b81a72a9ce400193ec8550785f3ab9c261524",
+    "workflow_run_id": 35291411995,
+    "workflow_job_id": 105434858973,
+    "artifact_id": 10526726244,
+    "artifact_sha256": "312a44e5d6e11ef1c6f9a007442b408beea14c9c2095d77c8ff40a036d95ab43",
+    "family_alpha": "3/16",
+    "captured_fraction_through_abs_t_500": {
+      "N32": "0.96694882830968924283",
+      "N64": "0.97295656306325286818",
+      "N128": "0.95937652366751050589",
+      "N256": "0.96170536412017173124"
+    },
+    "N256_bands": {
+      "0_1": "0.00844086375858139596819074394379",
+      "1_3": "0.000323790319662896971647822199043",
+      "3_10": "0.000337162592845932443308588614917",
+      "10_20": "0.00429602206252519947135250062118",
+      "20_50": "0.00569177811927411389730404030989",
+      "50_100": "0.00264383829304608289499964035014",
+      "100_200": "0.00119226445118221834816214024611",
+      "200_500": "0.000848510159043059787812072172792"
+    },
+    "inference_limit": "quadrature/model evidence only; unresolved remainder combines |t|>500 energy and numerical error; no tail bound"
+  },
+  "frontier_minimization": {
+    "policy": "ONE_MATERIAL_OPEN_GATE",
+    "material_gate": "ZERO_RESIDUE_SUM_UNCONDITIONAL_CONTROL",
+    "reason": "R1 already makes vanishing equivalent to RH; splitting control of off-critical residue contributions into nominal subgates would not reduce the mathematical obligation.",
+    "external_input": "BCF Lemma 2 unconditional residue decomposition",
+    "no_new_lean_until_closed": true
+  },
+  "off_critical_residue_obstruction": {
+    "classification": "STRUCTURAL_BOUNDARY_WITH_CONDITIONAL_STRESS_TEST",
+    "simple_zero_scale": "R_N(rho,s)=N^(rho-s)/(zeta'(rho)*(rho-s)^2); for Re(s)=1/2 and Re(rho)=sigma>1/2 the raw magnitude scale is N^(sigma-1/2)",
+    "stress_test": {
+      "source": "Maier-Rassias, Canadian Mathematical Bulletin 61 (2018), DOI 10.4153/CMB-2017-070-3",
+      "classification": "CONDITIONAL_OFF_CRITICAL_OBSTRUCTION_MODEL",
+      "hypotheses": [
+        "exactly one off-critical zero quadruplet sigma0 +/- i gamma0, 1-sigma0 +/- i gamma0",
+        "discrete zeta-prime moment growth hypothesis"
+      ],
+      "main_scale": "N^(2*sigma0-1)/(log N)^2 times A cos(2 gamma0 log N)+B sin(2 gamma0 log N)+C",
+      "use": "boundary sanity check only; not a theorem about the actual zero set"
+    },
+    "inference": "A vanishing unconditional BCF residual estimate must genuinely overcome/exclude off-critical-zero residue contributions; this is not a routine remainder estimate."
+  },
+  "literature_sweep_through_2026_09_18": {
+    "classification": "AUDIT_ONLY_NO_NEW_GATE",
+    "exhaustive_claim": false,
+    "result": "NO_SURFACED_UNCONDITIONAL_CRITICAL_UPPER_BOUND_IN_AUDITED_SOURCES",
+    "sources": [
+      {
+        "id": "WEI_WU_2022",
+        "title": "A characterization of the zero-free region of the Riemann zeta function and its applications",
+        "classification": "ZERO_FREE_REGION_CHARACTERIZATION_ONLY",
+        "reduces_material_gate": false
+      },
+      {
+        "id": "GHOSH_KREMNIZER_NOOR_SANTOS_2024",
+        "title": "Zero-free half-planes of the zeta-function via spaces of analytic functions",
+        "classification": "ZERO_FREE_HALF_PLANE_FRAMEWORK_NO_CRITICAL_CLOSE",
+        "reduces_material_gate": false
+      },
+      {
+        "id": "YANG_2025_LOWER_BOUND",
+        "title": "A generalization of a result of Baez-Duarte, Balazard, Landreau, and Saias",
+        "classification": "LOWER_BOUND_GENERALIZATION_ONLY",
+        "reduces_material_gate": false
+      },
+      {
+        "id": "YANG_2026_FRIEDRICHS_ANGLE",
+        "title": "A Friedrichs angle between the Nyman-Beurling spaces and the Riemann hypothesis",
+        "classification": "GEOMETRIC_REFORMULATION_NO_UPPER_BOUND",
+        "reduces_material_gate": false
+      },
+      {
+        "id": "MANZUR_NOOR_QUINTERO_2026",
+        "title": "A Hardy space approximation supporting zero-free half-planes for the zeta-function",
+        "classification": "UNCONDITIONAL_HARDY_CONVERGENCE_ONLY_ALPHA_GT_1",
+        "proved_region": "H2(C_alpha) convergence for alpha=1/2+tau with tau>1/2, hence alpha>1",
+        "critical_interval": "1/2 <= alpha <= 1 remains numerical/open in the audited paper",
+        "reduces_material_gate": false
+      },
+      {
+        "id": "CALDERARO_MANZUR_NOOR_SANTOS",
+        "title": "Orthogonality questions in the Hardy space related to zeta-zeros",
+        "classification": "ORTHOGONALITY_STRUCTURE_NO_CRITICAL_UPPER_BOUND",
+        "reduces_material_gate": false
+      }
+    ],
+    "strongest_current_exact_input": "BCF_LEMMA2_PROVED_EXTERNAL_UNCONDITIONAL_IDENTITY",
+    "material_gate_unchanged": "ZERO_RESIDUE_SUM_UNCONDITIONAL_CONTROL",
+    "gate_count_after_sweep": 1
+  },
+  "route_pruning": {
+    "natural_mobius_full_sequence": {
+      "classification": "REFUTED_ROUTE_AT_CRITICAL_L2",
+      "result": "Do not use the undamped natural Möbius full partial-sum sequence as an R2 close candidate.",
+      "surviving_question": "Whether selected subsequences or distinct regularizations can yield useful critical H2 approximation remains open; this does not create a material gate.",
+      "material_gate_unchanged": "ZERO_RESIDUE_SUM_UNCONDITIONAL_CONTROL"
+    }
+  },
+  "formalization_audit": {
+    "source_base_sha": "43766dd47983dd5dbd16caa5e2d9d468485b02ff",
+    "document": "audit/R2_FORMALIZATION_CORRECTIONS.md",
+    "classification": "AUDIT_CORRECTION_NO_NEW_GATE",
+    "corrected_semantics": {
+      "dN": "residual norm",
+      "DN": "dN^2 = squared residual",
+      "mellin_formula_object": "DN, not DN^2",
+      "finite_generators": "internal Fin N maps to concrete a=1,...,N"
+    },
+    "corrected_mellin_criterion": {
+      "valid": "weighted residual 1 + zeta*P_N tends to zero in L2(dt/(1/4+t^2))",
+      "invalid": "unweighted P_N -> -1/zeta in L2(dt/(1/4+t^2))",
+      "reason": "division by zeta changes the measure by |zeta|^2 and is singular at zeros"
+    },
+    "rejected_claims": [
+      "critical zeros are peaks/resonant poles of |zeta|^2 in the Gram density",
+      "G_1_2 approximately 0.912",
+      "DN_N convergence/monotonicity is an open gap",
+      "raw Mellin point evaluation at Re(s)>1/2 is automatically a bounded L2 functional",
+      "bare weighted zeta tail is O(1/T) without logarithmic loss",
+      "Weyl t^(1/6) pointwise bound gives a T^(-4/3) squared tail before polynomial factors"
+    ],
+    "gap_reclassification": {
+      "A_VASYUNIN": "CLOSED_EXTERNAL_INPUT_NOT_MATERIAL_GATE",
+      "B_UNIFORM_VANISHING": "OPEN_MATH_SINGLE_MATERIAL_GATE",
+      "C_FINITE_NUMERICS": "CLOSED_MECHANICAL_THROUGH_N256__ARB_MODE_A_AND_MODE_B_QR_RIDGE",
+      "D_ZETA_LEAN": "FUTURE_FORMALIZATION_NOT_CURRENT_GATE",
+      "E_EXPLICIT_SEPARATOR": "OWNED_BY_R1_EXTERNAL_INTERFACE_QUANTITATIVE_FORM_NOT_PROVED",
+      "F_DN_CONVERGENCE": "PROVED_LEAN_FROZEN_NB14"
+    },
+    "material_gate_count": 1,
+    "material_gate": "ZERO_RESIDUE_SUM_UNCONDITIONAL_CONTROL",
+    "dnlimit_eq_zero_proved": false,
+    "rh_proved": false
+  },
+  "mode_b_solver": {
+    "classification": "MECHANICAL_FINITE_N_SOLVER_CLOSED_THROUGH_N256",
+    "source_sha": "705a4b853a7f49c49a65ec7a7e026d2d0480a306",
+    "workflow_run_id": 35298065818,
+    "workflow_job_id": 105454617620,
+    "artifact_id": 10528871706,
+    "artifact_sha256": "1847abe0bf8665e28f83895119ae2fef50cb832af84d8991f5605e545080aea5",
+    "coefficient_construction": "resolved Mellin critical-line QR/ridge path; no Gram inversion",
+    "candidate_selection": "minimum exact finite Arb Gram energy among QR/ridge path",
+    "global_unregularized_qr": {
+      "state": "REFUTED_NUMERICAL_METHOD",
+      "reason": "O(N) sampling over |t|<=N^2 under-resolved Dirichlet oscillations and produced false small sampled residuals with huge exact Gram energy for N>=64"
+    },
+    "stable_results": [
+      {
+        "N": 8,
+        "lambda": 0.0003,
+        "E2": "0.024175752552128147328877241182110705417043735155289",
+        "optimal_DN": "0.02416142158589668502280894301085134",
+        "gap": 0.000014330966231462794
+      },
+      {
+        "N": 16,
+        "lambda": 0.0003,
+        "E2": "0.017903037677080434392516642671468654654807357535630",
+        "optimal_DN": "0.01789402347696943509905506314795876",
+        "gap": 0.000009014200110998849
+      },
+      {
+        "N": 32,
+        "lambda": 0.0001,
+        "E2": "0.014061615993314225072050791470178559659319869691055",
+        "optimal_DN": "0.01405194369952985983642504072212329",
+        "gap": 0.00000967229378436539
+      },
+      {
+        "N": 64,
+        "lambda": 0.0001,
+        "E2": "0.011383614474800556229462646627370713684462078275052",
+        "optimal_DN": "0.01137604029967365814705897002932677",
+        "gap": 0.000007574175126898869
+      },
+      {
+        "N": 128,
+        "lambda": 0.0003,
+        "E2": "0.0097105332414463234564310491722901095942870735498498",
+        "optimal_DN": "0.009658549278111909910035392571452577",
+        "gap": 0.00005198396333441421
+      },
+      {
+        "N": 256,
+        "lambda": 0.0003,
+        "E2": "0.0084043790856408134470740207507981755103494739006525",
+        "optimal_DN": "0.008233716277261021441598038102635435",
+        "gap": 0.00017066280837979217
+      }
+    ],
+    "inference_limit": "finite N numerical infrastructure only; no asymptotic bound, DNLimit=0, or RH claim"
+  }
+}
