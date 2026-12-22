@@ -1,13 +1,10 @@
 name: RH Terminal Truncation
-
 on:
-  push:
-    branches:
-      - atk/rh-rejection-zero-probe-20261006
   workflow_dispatch:
 
-permissions:
-  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   terminal-truncation:
