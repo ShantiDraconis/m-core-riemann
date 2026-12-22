@@ -5,9 +5,14 @@ on:
       - research/r2-dnlimit-zero
       - atk/terminal-parameter-law-20261003
   pull_request:
+
+concurrency:
+  group: rh-certificate-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   k8:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean for manifest repair
@@ -126,6 +131,20 @@ jobs:
             exit 1
           fi
           echo "RH_KERNEL_AXIOM_AUDIT=PASS"
+      - name: Backward endpoint-type firewall
+        run: |
+          set -euo pipefail
+          lake build MCore.BackwardAudit.FinalEndpoint MCore.BackwardAudit.EndpointTypeResidue MCore.BackwardAudit.CrossProblemBridgeBoundary
+          test ! -e lean/MCore/BackwardAudit/HypotheticalClosureOracle.lean
+          lake env lean lean/MCore/BackwardAudit/EndpointTypeResidue.lean 2>&1 | tee BackwardEndpoint.log
+          lake env lean lean/MCore/BackwardAudit/CrossProblemBridgeBoundary.lean 2>&1 | tee CrossProblemBridge.log
+          if grep -E 'sorryAx' BackwardEndpoint.log CrossProblemBridge.log; then exit 1; fi
+          grep -F "'MCore.BackwardAudit.endpoint_route_is_criticalLine' does not depend on any axioms" BackwardEndpoint.log
+          grep -F "'MCore.BackwardAudit.endpoint_proposition_is_typed' does not depend on any axioms" BackwardEndpoint.log
+          grep -F "'MCore.BackwardAudit.classical_semantic_adapter_still_open' does not depend on any axioms" BackwardEndpoint.log
+          grep -F "'MCore.BackwardAudit.cross_problem_endpoint_is_typed' does not depend on any axioms" CrossProblemBridge.log
+          grep -F "'MCore.BackwardAudit.rh_to_pnp_equality_if_bridge_supplied' does not depend on any axioms" CrossProblemBridge.log
+          grep -F "'MCore.BackwardAudit.rh_to_pnp_separation_if_bridge_supplied' does not depend on any axioms" CrossProblemBridge.log
       - name: RH terminal status
         run: |
           echo "RH_PREFIX=KERNEL_TESTED"
