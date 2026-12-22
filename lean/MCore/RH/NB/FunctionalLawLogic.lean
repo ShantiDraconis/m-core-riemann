@@ -1,16 +1,19 @@
 namespace MCore.RH.NB.Functional
 
-variable {F : Type*} (L P : F → Prop)
+universe u
 
-def Sufficient : Prop := ∀ f, L f → P f
+variable {F : Type u}
+variable (L P : F → Prop)
 
-def Necessary : Prop := ∀ f, P f → L f
+def Sufficient : Prop := ∀ f : F, L f → P f
+
+def Necessary : Prop := ∀ f : F, P f → L f
 
 def StrictlyStronger : Prop :=
-  Sufficient L P ∧ ∃ f, P f ∧ ¬ L f
+  Sufficient L P ∧ ∃ f : F, P f ∧ ¬ L f
 
 def StrictlyWeaker : Prop :=
-  Necessary L P ∧ ∃ f, L f ∧ ¬ P f
+  Necessary L P ∧ ∃ f : F, L f ∧ ¬ P f
 
 def Equivalent : Prop :=
   Sufficient L P ∧ Necessary L P
