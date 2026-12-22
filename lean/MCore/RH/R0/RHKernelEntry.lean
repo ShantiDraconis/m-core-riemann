@@ -1,4 +1,7 @@
 import MCore.RH.R0.ConcreteInhabitantKernelAudit
+import MCore.RH.R0.ConcreteLogMajorantProducer
+import MCore.RH.R0.HardFrontier
+import MCore.RH.R0.FinalKernelComposition
 
 namespace MCore.RH.R0
 
@@ -30,6 +33,24 @@ theorem rh_kernel_entry_Terminal
 #print axioms MCore.RH.R0.rh_kernel_entry_FINAL_ROOT
 #print axioms MCore.RH.R0.rh_kernel_entry_GramResidual
 #print axioms MCore.RH.R0.rh_kernel_entry_FiniteSpan
+theorem rh_kernel_entry_LogMajorantTerminal
+    (h : ConcreteLogDNBound) :
+    RiemannTerminalCertifies :=
+  concreteLogDNBound_to_RiemannTerminalCertifies h
+
 #print axioms MCore.RH.R0.rh_kernel_entry_Terminal
+theorem rh_kernel_entry_HardFrontier
+    (h : ConcreteUniformLogDNBound) :
+    RiemannTerminalCertifies :=
+  terminal_of_concreteUniformLogDNBound h
+
+#print axioms MCore.RH.R0.rh_kernel_entry_LogMajorantTerminal
+theorem rh_kernel_entry_MaterialProducer
+    (h : RHMaterialProducer) :
+    RiemannTerminalCertifies :=
+  rh_material_producer_closes_terminal h
+
+#print axioms MCore.RH.R0.rh_kernel_entry_HardFrontier
+#print axioms MCore.RH.R0.rh_kernel_entry_MaterialProducer
 
 end MCore.RH.R0
