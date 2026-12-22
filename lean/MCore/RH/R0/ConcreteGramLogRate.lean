@@ -7,6 +7,7 @@ open scoped BigOperators
 namespace MCore.RH.R0
 
 open MCore.RH.NB
+open MCore.RH.NB.Final
 
 /--
 Quantitative Gram normal-equation form of the canonical logarithmic producer.
@@ -109,13 +110,14 @@ Conversely, every canonical DN logarithmic bound has an optimal coefficient
 vector satisfying the Gram normal equations at each stage, so this Gram
 formulation loses no information.
 -/
-noncomputable theorem uniformLogDNBound_to_ConcreteGramLogRate
+noncomputable def uniformLogDNBound_to_ConcreteGramLogRate
     (h : ConcreteUniformLogDNBound) :
     ConcreteGramLogRate := by
-  rcases h with ⟨K, hK, hDN⟩
+  let B : ConcreteLogDNBound :=
+    Classical.choice (concreteUniformLogDNBound_iff_nonempty.mp h)
   refine {
-    K := K
-    hK := hK
+    K := B.K
+    hK := B.hK
     coeff := optimalGramCoeff
     normal := ?_
     reduced_energy_le := ?_
@@ -142,7 +144,7 @@ noncomputable theorem uniformLogDNBound_to_ConcreteGramLogRate
                 optimalGramCoeff N i *
                   concreteNBData.targetEntry concreteGeneratorFamily i := by rw [hchi]
     rw [← hEq]
-    exact hDN N
+    exact B.dn_le N
 
 theorem concreteGramLogRate_iff_uniformLogDNBound :
     Nonempty ConcreteGramLogRate ↔ ConcreteUniformLogDNBound := by
