@@ -1,4 +1,5 @@
 import MCore.RH.R0.ConcreteGramEndpoint
+import MCore.RH.NB.ZeroLimitFrontier
 
 open scoped BigOperators
 
@@ -6,11 +7,9 @@ namespace MCore.RH.R0
 
 open MCore.RH.NB
 
-/--
-Compatibility terminal link between the canonical finite-span target and the
-concrete Gram scalar formulation.  This is composition of two existing exact
-equivalences; no new mathematical hypothesis is introduced.
--/
+/-- Terminal RH producer compressed to the concrete finite Gram scalar.
+No new premise is introduced: this is the composition of the frozen
+finite-span/zero-limit equivalence with the concrete Gram endpoint. -/
 theorem concrete_finiteSpanApproximatesChi_iff_gram_scalar :
     concreteNBData.FiniteSpanApproximatesChi concreteGeneratorFamily ↔
       ∀ ε : ℝ, 0 < ε →

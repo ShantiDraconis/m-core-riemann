@@ -1,7 +1,4 @@
-import MCore.RH.R0.VasyuninResidueClasses
-import MCore.RH.R0.VasyuninIntegrability
-import MCore.RH.R0.VasyuninUnitBlocksReduction
-import MCore.RH.R0.VasyuninCoprimeBasics
+import MCore.RH.R0.MaterialRecovery
 import MCore.RH.Analytic.D3PlancherelReduction
 import MCore.RH.Analytic.CriticalLogPullbackL2
 import MCore.RH.Analytic.FourierPlancherelPinnedGap
@@ -368,16 +365,8 @@ import MCore.RH.R0.RHKernelEntry
 
 #print axioms MCore.RH.R0.residualEnergy_eq_zeta_integral
 
-#print axioms MCore.RH.R0.reduced_indices_of_coprime
-
-#print axioms MCore.RH.R0.rationalAutocorrelation_finite_blocks
-
-#print axioms MCore.RH.R0.rationalAutocorrelation_unitBlock_hasSum
-
-#print axioms MCore.RH.R0.rationalAutocorrelationIntegrable_realized
-
-#print axioms MCore.RH.R0.vasyuninUnitBlockCore_summable
-
-#print axioms MCore.RH.R0.fractionalAutocorrelation_eq_sum_residue_classes
-
-#print axioms MCore.RH.R0.residual_mellin_critical_line
+#print axioms MCore.RH.R0.recovered_terminal_of_explicitGramRate
+#print axioms MCore.RH.R0.recovered_terminal_of_bcfExplicitLogBounds
+#print axioms MCore.RH.R0.recovered_terminal_of_coefficient_error_tendsto_zero
+#print axioms MCore.RH.R0.recoveredAllNRate_to_terminal
+#print axioms MCore.RH.R0.recoveredMaterialFrontier_to_terminal

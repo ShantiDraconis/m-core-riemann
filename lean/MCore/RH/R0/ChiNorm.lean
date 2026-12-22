@@ -1,50 +1,64 @@
 import MCore.RH.R0.RhoConcrete
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 
-/-!
-Exact norm of the concrete Nyman--Beurling target.
-
-The target is the indicator of (0,1) in L²((0,∞), dx), hence has norm one.
-No new assumption or axiom is introduced.
--/
-
 namespace MCore.RH.R0
 
 open MeasureTheory Set
 
-theorem chiLpConcrete_eq_indicatorConstLp :
-    chiLpConcrete =
-      indicatorConstLp twoExponent measurableSet_Ioo chiSupport_measure_ne_top (1 : ℝ) := by
-  unfold chiLpConcrete chiLp indicatorConstLp
-  apply MemLp.toLp_congr chi_memLp_two
-    (memLp_indicator_const twoExponent measurableSet_Ioo (1 : ℝ)
-      (Or.inr chiSupport_measure_ne_top))
-  rw [chiRepresentative_eq_indicator]
-  exact Filter.Eventually.of_forall (fun _ => rfl)
+/-- The support of chi has measure one in the selected L2(0,infinity) measure. -/
+theorem zeroInfinityMeasure_chiSupport :
+    zeroInfinityMeasure chiSupport = 1 := by
+  change (volume.restrict (Ioi (0 : ℝ))) (Ioo (0 : ℝ) 1) = 1
+  rw [Measure.restrict_apply measurableSet_Ioo]
+  have hset :
+      Ioo (0 : ℝ) 1 ∩ Ioi 0 = Ioo (0 : ℝ) 1 := by
+    ext x
+    simp only [mem_inter_iff, mem_Ioo, mem_Ioi]
+    constructor
+    · rintro ⟨⟨hx0, hx1⟩, _⟩
+      exact ⟨hx0, hx1⟩
+    · rintro ⟨hx0, hx1⟩
+      exact ⟨⟨hx0, hx1⟩, hx0⟩
+  rw [hset, Real.volume_Ioo]
+  norm_num
 
-/-- The concrete target has exact L² norm one. -/
+/-- The distinguished concrete Nyman--Beurling target has L2 norm exactly one. -/
+theorem chiLpConcrete_norm :
+    ‖chiLpConcrete‖ = 1 := by
+  unfold chiLpConcrete chiLp
+  rw [Lp.norm_toLp]
+  rw [chiRepresentative_eq_indicator]
+  change
+    (eLpNorm
+      ((Ioo (0 : ℝ) 1).indicator (fun _ : ℝ => (1 : ℝ)))
+      twoExponent zeroInfinityMeasure).toReal = 1
+  rw [eLpNorm_indicator_const measurableSet_Ioo
+    (by simp [twoExponent]) (by simp [twoExponent])]
+  have hmeasure :
+      zeroInfinityMeasure (Ioo (0 : ℝ) 1) = 1 := by
+    simpa [chiSupport] using zeroInfinityMeasure_chiSupport
+  rw [hmeasure]
+  simp [twoExponent]
+
+/-- Squared normalization used by the finite Gram energy. -/
+theorem chiLpConcrete_norm_sq :
+    ‖chiLpConcrete‖ ^ 2 = 1 := by
+  rw [chiLpConcrete_norm]
+  norm_num
+
+/-- The same normalization through the concrete NB data field. -/
 theorem concreteNBData_chi_norm :
     ‖concreteNBData.chi‖ = 1 := by
-  change ‖chiLpConcrete‖ = 1
-  rw [chiLpConcrete_eq_indicatorConstLp]
-  rw [norm_indicatorConstLp]
-  · have hset : (Ioo (0 : ℝ) 1) ∩ Ioi 0 = Ioo 0 1 := by
-      ext x
-      simp only [mem_inter_iff, mem_Ioo, mem_Ioi]
-      constructor
-      · intro h
-        exact h.1
-      · intro h
-        exact ⟨h, h.1⟩
-    rw [show zeroInfinityMeasure = volume.restrict (Ioi (0 : ℝ)) by rfl]
-    rw [measureReal_restrict_apply measurableSet_Ioo]
-    rw [hset]
-    rw [Real.volume_real_Ioo]
-    norm_num [twoExponent]
-  · norm_num [twoExponent]
-  · norm_num [twoExponent]
+  simpa [concreteNBData, ConcreteH, twoExponent] using chiLpConcrete_norm
 
-#print axioms MCore.RH.R0.chiLpConcrete_eq_indicatorConstLp
-#print axioms MCore.RH.R0.concreteNBData_chi_norm
+theorem concreteNBData_chi_norm_sq :
+    ‖concreteNBData.chi‖ ^ 2 = 1 := by
+  rw [concreteNBData_chi_norm]
+  norm_num
+
+#print axioms zeroInfinityMeasure_chiSupport
+#print axioms chiLpConcrete_norm
+#print axioms concreteNBData_chi_norm
+#print axioms concreteNBData_chi_norm_sq
 
 end MCore.RH.R0

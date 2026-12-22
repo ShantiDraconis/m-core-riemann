@@ -1,26 +1,12 @@
 import MCore.K6
-
 namespace MCore
-
-/-- K7 audit reachability over the frozen K6 dependency.
-    This is an audit certificate, not a proof of RH. -/
-inductive K7Reachable : CertNode → CertNode → Prop
-  | dependency : K7Reachable k6_dependency.source k6_dependency.target
-
-theorem k7_dependency_reachable :
-    K7Reachable k6_dependency.source k6_dependency.target :=
-  K7Reachable.dependency
-
-theorem k7_source_open :
-    k6_dependency.source.status = .openBridge :=
-  k6_source_open
-
-theorem k7_target_open :
-    k6_dependency.target.status = .openBridge :=
-  k6_target_open
-
-theorem k7_target_not_certified :
-    ¬ Nonempty (ProofCertificate k6_dependency.target) :=
-  k6_target_not_certified
-
+structure OfficialSpecFreeze where
+  route : ResearchRoute
+  statement_transcription : String
+  status : SignatureStatus := .openBridge
+def k7_officialSpec : OfficialSpecFreeze := { route := .criticalLine, statement_transcription := "RH official endpoint: every nontrivial zeta zero has real part one half.", status := .openBridge }
+def k7_spec_node : CertNode := { status := k7_officialSpec.status, statement := True }
+theorem k7_spec_status_openBridge : k7_spec_node.status = .openBridge := rfl
+theorem k7_spec_not_proved : k7_spec_node.status ≠ .provedProperty := by decide
+theorem k7_spec_not_certified : ¬ Nonempty (ProofCertificate k7_spec_node) := by intro h; rcases h with ⟨c⟩; exact k7_spec_not_proved c.status_proved
 end MCore
