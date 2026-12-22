@@ -28,13 +28,11 @@ import MCore.RH.Analytic.D1KernelEntry
 
 import MCore.RH.Analytic.D3PinnedGap
 
-import MCore.RH.Analytic.E1EvaluationReduction
 
 import MCore.RH.R0.ExplicitGramRate
 
 import MCore.RH.R0.VasyuninFiniteGram
 
-import MCore.RH.Analytic.ResidualNormBridge
 
 import MCore.RH.Analytic.MellinPlancherelFourierReduction
 
@@ -46,22 +44,32 @@ import MCore.RH.Analytic.FourierLpCompatibility
 
 import MCore.RH.R0.VasyuninRateReduction
 
-import MCore.RH.Analytic.ResidualMellin
 
-import MCore.RH.Analytic.MellinPlancherelCoreReduction
 
 import MCore.RH.Analytic.D3FourierReduction
 
-import MCore.RH.Analytic.FourierCompatibilityRealization
 
 import MCore.RH.Analytic.MellinStripConvergence
-import MCore.RH.Analytic.ResidualMellinAlgebra
 
-import MCore.RH.Analytic.CriticalLineResidual
 
 import MCore.RH.Analytic.MellinResidual
 import MCore.RH.Analytic.MellinPlancherelReduction
 
-import MCore.RH.Analytic.D3PlancherelReduction
 
 import MCore.Frontier.MultistateSN
+
+/-!
+Módulos fora da raiz `MCore` (continuam no repositório e podem ser alvo de `lake build <módulo>`):
+cada um declara em `MCore.RH.R0` um nome que outro módulo importado aqui também declara, e a
+importação conjunta falharia.
+`FourierCompatibilityRealization` tem, além disso, nomes duplicados no próprio fecho de imports.
+
+* `MCore.RH.Analytic.CriticalLineResidual`
+* `MCore.RH.Analytic.D3PlancherelReduction`
+* `MCore.RH.Analytic.E1EvaluationReduction`
+* `MCore.RH.Analytic.FourierCompatibilityRealization`
+* `MCore.RH.Analytic.MellinPlancherelCoreReduction`
+* `MCore.RH.Analytic.ResidualMellin`
+* `MCore.RH.Analytic.ResidualMellinAlgebra`
+* `MCore.RH.Analytic.ResidualNormBridge`
+-/
